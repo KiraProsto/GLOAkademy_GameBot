@@ -3,7 +3,16 @@
 function game() {
   const secretNum = Math.floor(Math.random() * 100) + 1;
   console.log(secretNum);
+
+  let attempts = 10;
+
   function ask() {
+    if (attempts === 0) {
+      alert('Попытки закончились');
+      again();
+      return;
+    }
+
     let input = prompt('Угадай число от 1 до 100');
 
     if (input === null) {
@@ -19,27 +28,32 @@ function game() {
 
     const guess = Number(input);
 
-    if (input > secretNum) {
-      alert('Загаданное число меньше');
+    if (guess > secretNum) {
+      attempts--;
+      alert('Загаданное число меньше, осталось попыток ' + attemps);
       return ask();
-    } else if (input < secretNum) {
-      alert('Загаданное число больше');
+    } else if (guess < secretNum) {
+      attempts--;
+      alert('Загаданное число больше, осталось попыток ' + attemps);
       return ask();
     } else {
       alert('Поздравляю, Вы угадали!!!');
-      const again = confirm('еще раз играем?');
-
-      if (again === true) {
-        game();
-      } else {
-        return;
-      }
-
+      again();
       return;
     }
   }
 
   ask();
+}
+
+function again() {
+  const again = confirm('еще раз играем?');
+
+  if (again === true) {
+    game();
+  } else {
+    return;
+  }
 }
 
 game();
